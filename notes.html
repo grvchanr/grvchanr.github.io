@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Notes — Gourav Chandra</title>
+  <meta name="description" content="Open questions, perspectives, and evolving notes on biomedical signals, ML, and learning research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="identity">
+        <a href="index.html" class="site-title">Gourav Chandra</a>
+        <span class="site-subtitle">Biomedical Engineering, NIT Raipur</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="projects.html">Projects</a>
+        <a href="notes.html" aria-current="page">Notes</a>
+        <a href="now.html">Now</a>
+        <a href="about.html">About</a>
+        <button type="button" class="cmdk-trigger" id="openCmdk" aria-label="Open command palette">
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-intro">
+        <h1 class="page-title">Notes</h1>
+        <p class="page-lead">
+          Questions I've been curious about and rough notes from what I'm currently learning. Still figuring most of these out as I go.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Open questions</h2>
+          <div class="filter-bar" role="group" aria-label="Filter notes by topic">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="signals" aria-pressed="false">Signals</button>
+            <button type="button" class="filter-pill" data-filter="ml" aria-pressed="false">ML</button>
+            <button type="button" class="filter-pill" data-filter="research" aria-pressed="false">Research</button>
+          </div>
+        </div>
+
+        <ul class="writing-list">
+          <li class="writing-item" data-category="signals">
+            <button type="button" class="writing-row" data-post="signals-biology">
+              <span class="writing-title">How much can we learn about biology from its signals?</span>
+              <span class="writing-tag">signals</span>
+            </button>
+          </li>
+          <li class="writing-item" data-category="ml">
+            <button type="button" class="writing-row" data-post="useful-biomedical-ml">
+              <span class="writing-title">What actually makes a healthcare ML model helpful?</span>
+              <span class="writing-tag">ml</span>
+            </button>
+          </li>
+          <li class="writing-item" data-category="research">
+            <button type="button" class="writing-row" data-post="undergrad-research">
+              <span class="writing-title">Learning how to do research as an undergrad</span>
+              <span class="writing-tag">research</span>
+            </button>
+          </li>
+          <li class="writing-item" data-category="signals">
+            <button type="button" class="writing-row" data-post="sp-vs-ml">
+              <span class="writing-title">How signal processing and machine learning fit together</span>
+              <span class="writing-tag">signals</span>
+            </button>
+          </li>
+          <li class="writing-item" data-category="research">
+            <button type="button" class="writing-row" data-post="computational-healthcare">
+              <span class="writing-title">Where computational tools can help in healthcare</span>
+              <span class="writing-tag">research</span>
+            </button>
+          </li>
+          <li class="writing-item" data-category="signals">
+            <button type="button" class="writing-row" data-post="preprocessing-matters">
+              <span class="writing-title">Why I've been paying more attention to preprocessing</span>
+              <span class="writing-tag">signals</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Reminders while learning</h2>
+          <span class="section-meta">Notes to myself</span>
+        </div>
+
+        <ol class="principles-list">
+          <li><strong>Focus on the problem first.</strong> I'm trying to treat machine learning as a helpful tool rather than jumping straight to the newest model.</li>
+          <li><strong>Spend time understanding the data.</strong> I'm learning that clean preprocessing matters a lot before training anything on physiological signals.</li>
+          <li><strong>Practice reading papers carefully.</strong> Coding a model is different from truly understanding methodology and reproducibility.</li>
+          <li><strong>Start simple when possible.</strong> Classical signal processing and straightforward statistical baselines often teach me more early on.</li>
+          <li><strong>Look past single scores.</strong> In healthcare especially, accuracy alone doesn't tell the whole story about whether something is actually useful.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-copy-email>Email</button>
+        <a href="https://github.com/grvchanr" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/grvchanr" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/grvchanr" target="_blank" rel="noopener">X</a>
+      </div>
+
+      <div class="footer-meta">
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
+          <span class="theme-label-light">Dark</span>
+          <span class="theme-label-dark">Light</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="cmdkDialog" class="cmdk-dialog" closedby="any" aria-label="Command palette">
+    <div class="cmdk-shell">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-icon" aria-hidden="true">›</span>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, and notes">
+        <form method="dialog" class="cmdk-close-form">
+          <button type="submit" class="cmdk-esc" aria-label="Close command palette">Esc</button>
+        </form>
+      </div>
+      <ul id="cmdkResults" class="cmdk-results" role="listbox" aria-label="Suggestions"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="readerDialog" class="reader-dialog" closedby="any" aria-labelledby="readerTitle">
+    <article class="reader-article">
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="readerCategory" class="writing-tag">note</span>
+          <span id="readerDate" class="reader-status"></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cmdk-esc" aria-label="Close note">Close</button>
+        </form>
+      </header>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+    </article>
+  </dialog>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>

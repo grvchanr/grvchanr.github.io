@@ -1,68 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GOURAV CHANDRA</title>
-    <style>
-        body {
-            font-family: serif;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-        }
-        h1 {
-            font-size: 24px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            font-style: italic; /* Italic font for heading */
-        }
-        img {
-            max-width: 560px;
-            height: auto;
-            margin-bottom: 20px;
-        }
-        #time {
-            font-size: 14px;
-            margin-bottom: 20px;
-            font-style: italic; /* Italic font for time */
-        }
-        .links a {
-            margin: 0 5px;
-            text-decoration: none;
-            color: #0000FF;
-            font-size: 14px;
-            font-style: normal; /* Normal font for links */
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Gourav Chandra</title>
+  <meta name="description" content="Biomedical Engineering student at NIT Raipur exploring biomedical signal processing, medical imaging, and machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-<body> 
-    <h1>GOURAV CHANDRA</h1>
-    <img src="https://raw.githubusercontent.com/grvchanr/grvchanr.github.io/refs/heads/main/yuhuu.png" alt="yuhuu">
-    <div id="time">
-        <a href="https://www.timeanddate.com/worldclock/" target="_blank">TIME IN NEW DELHI - <span id="current-time"></span> IST</a>
-    </div>
-    <div class="links">
-        <a href="https://www.linkedin.com/in/grvchanr/" target="_blank">linkedin</a> //
-        <a href="https://x.com/grvchanr/">twitter</a> //
-        <a href="https://www.youtube.com/@grvchanr/">youtube</a> //
-        <a href="#">resume</a> //
-        <a href="#">about</a>
-    </div>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <script>
-        function updateTime() {
-            const options = { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false };
-            const formatter = new Intl.DateTimeFormat('en-US', options);
-            document.getElementById('current-time').textContent = formatter.format(new Date());
-        }
+  <div class="shell">
+    <header class="site-header">
+      <div class="identity">
+        <a href="index.html" class="site-title">Gourav Chandra</a>
+        <span class="site-subtitle">Biomedical Engineering, NIT Raipur</span>
+      </div>
 
-        updateTime();
-        setInterval(updateTime, 1000);
-    </script>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="projects.html">Projects</a>
+        <a href="notes.html">Notes</a>
+        <a href="now.html">Now</a>
+        <a href="about.html">About</a>
+        <button type="button" class="cmdk-trigger" id="openCmdk" aria-label="Open command palette">
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Intro -->
+      <section class="intro" aria-label="Introduction">
+        <div class="ecg-wrap" aria-hidden="true">
+          <div class="ecg-marquee-mask">
+            <div class="ecg-marquee-track">
+              <svg viewBox="0 0 800 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 28 H130 C135 28,136 23.5,140 23.5 C144 23.5,145 28,148 28 H158 L161 31.5 L165 6 L169 36 L172 28 H182 C188 28,191 20,196 20 C201 20,203 28,208 28 H390 C395 28,396 23.5,400 23.5 C404 23.5,405 28,408 28 H418 L421 31.5 L425 6 L429 36 L432 28 H442 C448 28,451 20,456 20 C461 20,463 28,468 28 H650 C655 28,656 23.5,660 23.5 C664 23.5,665 28,668 28 H678 L681 31.5 L685 6 L689 36 L692 28 H702 C708 28,711 20,716 20 C721 20,723 28,728 28 H800" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+              </svg>
+              <svg viewBox="0 0 800 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 28 H130 C135 28,136 23.5,140 23.5 C144 23.5,145 28,148 28 H158 L161 31.5 L165 6 L169 36 L172 28 H182 C188 28,191 20,196 20 C201 20,203 28,208 28 H390 C395 28,396 23.5,400 23.5 C404 23.5,405 28,408 28 H418 L421 31.5 L425 6 L429 36 L432 28 H442 C448 28,451 20,456 20 C461 20,463 28,468 28 H650 C655 28,656 23.5,660 23.5 C664 23.5,665 28,668 28 H678 L681 31.5 L685 6 L689 36 L692 28 H702 C708 28,711 20,716 20 C721 20,723 28,728 28 H800" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="lead">
+          I'm Gourav, a Biomedical Engineering student at NIT Raipur exploring how <em class="serif">signal processing</em>, mathematics, and <em class="serif">machine learning</em> can help us understand biological systems and solve healthcare problems.
+        </p>
+
+        <dl class="spec-block" aria-label="Focus and tools">
+          <div class="spec-row">
+            <dt>focus</dt>
+            <dd>biomedical signals &middot; medical imaging &middot; healthcare ML</dd>
+          </div>
+          <div class="spec-row">
+            <dt>tools</dt>
+            <dd>Python &middot; NumPy/SciPy &middot; PyTorch &middot; OpenCV &middot; C/C++</dd>
+          </div>
+        </dl>
+
+        <p class="intro-links">
+          <a href="https://github.com/grvchanr" target="_blank" rel="noopener">GitHub</a>
+          <span class="dot" aria-hidden="true">&middot;</span>
+          <a href="https://linkedin.com/in/grvchanr" target="_blank" rel="noopener">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&middot;</span>
+          <a href="https://x.com/grvchanr" target="_blank" rel="noopener">X</a>
+          <span class="dot" aria-hidden="true">&middot;</span>
+          <button type="button" class="inline-link" data-copy-email>Email</button>
+          <span class="dot" aria-hidden="true">&middot;</span>
+          <a href="about.html">More about me →</a>
+        </p>
+      </section>
+
+      <hr class="divider">
+
+      <!-- Selected Projects -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Selected projects</h2>
+          <a href="projects.html" class="section-link">All projects →</a>
+        </div>
+
+        <ul class="project-list">
+          <li>
+            <a href="projects.html#ecg-pipeline" class="project-link">
+              <span class="project-title">ECG Pipeline</span>
+              <span class="project-desc">Filtering, visualization, and preprocessing for multi-lead ECG recordings.</span>
+              <span class="project-year">ongoing</span>
+            </a>
+          </li>
+          <li>
+            <a href="projects.html#triagenet" class="project-link">
+              <span class="project-title">TriageNet</span>
+              <span class="project-desc">Predictive risk-scoring system to support patient triage.</span>
+              <span class="project-year">2026</span>
+            </a>
+          </li>
+          <li>
+            <a href="projects.html#eeg-classification" class="project-link">
+              <span class="project-title">EEG Classification</span>
+              <span class="project-desc">Exploring computational methods to classify brain-wave signals.</span>
+              <span class="project-year">2026</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Notes / Open Questions -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Open questions &amp; notes</h2>
+          <a href="notes.html" class="section-link">All notes →</a>
+        </div>
+
+        <ul class="writing-list">
+          <li>
+            <button type="button" class="writing-row" data-post="signals-biology">
+              <span class="writing-title">How much can we learn about biology from its signals?</span>
+              <span class="writing-tag">question</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="writing-row" data-post="useful-biomedical-ml">
+              <span class="writing-title">What actually makes a healthcare ML model helpful?</span>
+              <span class="writing-tag">ml</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="writing-row" data-post="preprocessing-matters">
+              <span class="writing-title">Why I've been paying more attention to preprocessing</span>
+              <span class="writing-tag">signals</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Compact Now Snapshot -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Now</h2>
+          <a href="now.html" class="section-link">Full /now →</a>
+        </div>
+        <div class="now-grid">
+          <div class="now-label">Interning</div>
+          <div class="now-value">Biomedical Image and Signal Processing Lab, NIT Rourkela.</div>
+
+          <div class="now-label">Building</div>
+          <div class="now-value">Multi-lead ECG preprocessing workflow &amp; reading AF detection literature.</div>
+
+          <div class="now-label">Studying</div>
+          <div class="now-value">Biomedical signal processing, Fourier analysis, and ML paper implementations.</div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- Minimal Interactive Game of Life -->
+      <section id="life" class="section lab-section" aria-label="Conway's Game of Life">
+        <div class="section-head">
+          <h2>Game of Life</h2>
+          <span class="section-meta" id="golMeta">gen 0 &middot; 0 alive</span>
+        </div>
+
+        <div class="lab-card">
+          <canvas id="golCanvas" class="life-canvas" width="620" height="152" aria-label="Conway's Game of Life — click and drag to draw cells"></canvas>
+
+          <div class="lab-controls life-controls">
+            <div class="life-btns">
+              <button type="button" class="lab-btn" id="golToggle">Pause</button>
+              <button type="button" class="lab-btn" id="golSeed">Reseed</button>
+              <button type="button" class="lab-btn" id="golClear">Clear</button>
+            </div>
+            <span class="section-meta">tap or drag to draw</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-copy-email>Email</button>
+        <a href="https://github.com/grvchanr" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/grvchanr" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/grvchanr" target="_blank" rel="noopener">X</a>
+      </div>
+
+      <div class="footer-meta">
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
+          <span class="theme-label-light">Dark</span>
+          <span class="theme-label-dark">Light</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Command Palette Dialog -->
+  <dialog id="cmdkDialog" class="cmdk-dialog" closedby="any" aria-label="Command palette">
+    <div class="cmdk-shell">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-icon" aria-hidden="true">›</span>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, and notes">
+        <form method="dialog" class="cmdk-close-form">
+          <button type="submit" class="cmdk-esc" aria-label="Close command palette">Esc</button>
+        </form>
+      </div>
+      <ul id="cmdkResults" class="cmdk-results" role="listbox" aria-label="Suggestions"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Minimal Reading Dialog -->
+  <dialog id="readerDialog" class="reader-dialog" closedby="any" aria-labelledby="readerTitle">
+    <article class="reader-article">
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="readerCategory" class="writing-tag">note</span>
+          <span id="readerDate" class="reader-status"></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cmdk-esc" aria-label="Close note">Close</button>
+        </form>
+      </header>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+    </article>
+  </dialog>
+
+  <script src="script.js?v=4"></script>
 </body>
 </html>

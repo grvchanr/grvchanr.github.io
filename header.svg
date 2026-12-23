@@ -1,0 +1,18 @@
+<svg viewBox="0 0 800 44" width="800" height="44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal recurring ECG signal">
+  <defs>
+    <linearGradient id="ecg-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7d8590" stop-opacity="0" />
+      <stop offset="10%" stop-color="#7d8590" stop-opacity="0.65" />
+      <stop offset="90%" stop-color="#7d8590" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#7d8590" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M0 28 H130 C135 28,136 23.5,140 23.5 C144 23.5,145 28,148 28 H158 L161 31.5 L165 6 L169 36 L172 28 H182 C188 28,191 20,196 20 C201 20,203 28,208 28 H360 C365 28,366 23.5,370 23.5 C374 23.5,375 28,378 28 H388 L391 31.5 L395 6 L399 36 L402 28 H412 C418 28,421 20,426 20 C431 20,433 28,438 28 H590 C595 28,596 23.5,600 23.5 C604 23.5,605 28,608 28 H618 L621 31.5 L625 6 L629 36 L632 28 H642 C648 28,651 20,656 20 C661 20,663 28,668 28 H800"
+    fill="none"
+    stroke="url(#ecg-fade)"
+    stroke-width="1.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

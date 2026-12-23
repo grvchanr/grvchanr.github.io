@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>About — Gourav Chandra</title>
+  <meta name="description" content="About Gourav Chandra — education, experience, tools, and research interests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="identity">
+        <a href="index.html" class="site-title">Gourav Chandra</a>
+        <span class="site-subtitle">Biomedical Engineering, NIT Raipur</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="projects.html">Projects</a>
+        <a href="notes.html">Notes</a>
+        <a href="now.html">Now</a>
+        <a href="about.html" aria-current="page">About</a>
+        <button type="button" class="cmdk-trigger" id="openCmdk" aria-label="Open command palette">
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-intro">
+        <h1 class="page-title">About</h1>
+        <p class="page-lead">
+          I'm a Biomedical Engineering undergraduate at <em class="serif">NIT Raipur</em>, building my foundation at the intersection of biological signals, mathematics, and machine learning.
+        </p>
+        <p>
+          I learn best by implementing things and asking why they work—often going a layer deeper than the assignment asked for. Outside coursework, dramatics taught me to notice small things: how people pause, speak, and react. I appreciate direct, honest feedback over polite encouragement, and I'd rather work on a small, meaningful problem than an inflated one.
+        </p>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Background</h2>
+        </div>
+
+        <dl class="timeline">
+          <div class="timeline-row">
+            <dt>Education</dt>
+            <dd>
+              <strong>B.Tech, Biomedical Engineering</strong> — NIT Raipur<br>
+              <span class="muted">Electronics &amp; Instrumentation concentration</span>
+            </dd>
+          </div>
+          <div class="timeline-row">
+            <dt>Current</dt>
+            <dd>
+              Intern, <strong>Biomedical Image and Signal Processing Lab</strong> — NIT Rourkela
+            </dd>
+          </div>
+          <div class="timeline-row">
+            <dt>Roles</dt>
+            <dd>
+              Core Team Member, <strong>MedX</strong> — NIT Raipur<br>
+              Project Intern, <strong>UNICEF project</strong>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Looking ahead</h2>
+        </div>
+        <p>
+          Over the next couple of years, I hope to keep learning and contribute to research in <strong>biomedical signal processing</strong>, <strong>EEG/ECG/EMG analysis</strong>, <strong>computational neuroscience</strong>, and <strong>medical imaging</strong>.
+        </p>
+        <p>
+          You can reach me anytime at <button type="button" class="inline-link" data-copy-email>grvchanr@gmail.com</button>.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Tools &amp; setup</h2>
+        </div>
+
+        <dl class="spec-block spec-block--tall">
+          <div class="spec-row">
+            <dt>languages</dt>
+            <dd>Python &middot; C/C++ &middot; MATLAB</dd>
+          </div>
+          <div class="spec-row">
+            <dt>libraries</dt>
+            <dd>NumPy &middot; SciPy &middot; Matplotlib &middot; OpenCV &middot; PyTorch &middot; scikit-learn</dd>
+          </div>
+          <div class="spec-row">
+            <dt>workflow</dt>
+            <dd>Git/GitHub &middot; VS Code &middot; Colab &middot; Kaggle &middot; Cursor &middot; Google Cloud</dd>
+          </div>
+          <div class="spec-row">
+            <dt>machine</dt>
+            <dd>MacBook Air M4, 13-inch, 16 GB RAM</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-copy-email>Email</button>
+        <a href="https://github.com/grvchanr" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/grvchanr" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/grvchanr" target="_blank" rel="noopener">X</a>
+      </div>
+
+      <div class="footer-meta">
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
+          <span class="theme-label-light">Dark</span>
+          <span class="theme-label-dark">Light</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="cmdkDialog" class="cmdk-dialog" closedby="any" aria-label="Command palette">
+    <div class="cmdk-shell">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-icon" aria-hidden="true">›</span>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, and notes">
+        <form method="dialog" class="cmdk-close-form">
+          <button type="submit" class="cmdk-esc" aria-label="Close command palette">Esc</button>
+        </form>
+      </div>
+      <ul id="cmdkResults" class="cmdk-results" role="listbox" aria-label="Suggestions"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="readerDialog" class="reader-dialog" closedby="any" aria-labelledby="readerTitle">
+    <article class="reader-article">
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="readerCategory" class="writing-tag">note</span>
+          <span id="readerDate" class="reader-status"></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cmdk-esc" aria-label="Close note">Close</button>
+        </form>
+      </header>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+    </article>
+  </dialog>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
