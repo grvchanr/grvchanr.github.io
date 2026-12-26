@@ -248,14 +248,23 @@
       btn.disabled = true;
       btn.textContent = "Unlocking…";
       try {
+        if (!window.crypto || !crypto.subtle) {
+          throw new Error("NO_SUBTLE");
+        }
         const html = await decrypt(pwInput.value);
         root.innerHTML = html;
         lockView.hidden = true;
+        lockView.style.display = "none";
         contentView.hidden = false;
+        contentView.style.display = "block";
         window.scrollTo(0, 0);
         pwInput.value = "";
-      } catch (_) {
-        err.textContent = "Incorrect password.";
+      } catch (ex) {
+        if (ex && ex.message === "NO_SUBTLE") {
+          err.textContent = "Open this link in Chrome or Safari (HTTPS required).";
+        } else {
+          err.textContent = "Incorrect password.";
+        }
         pwInput.select();
       } finally {
         btn.disabled = false;
@@ -266,7 +275,9 @@
     document.getElementById("lockAgain").addEventListener("click", () => {
       root.innerHTML = "";
       contentView.hidden = true;
+      contentView.style.display = "none";
       lockView.hidden = false;
+      lockView.style.display = "flex";
       pwInput.focus();
     });
 
