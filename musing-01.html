@@ -18,6 +18,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
   <style>
+    [hidden], .lock-wrap[hidden] {
+      display: none !important;
+    }
     .lock-wrap {
       min-height: 100vh;
       display: flex;
@@ -249,6 +252,7 @@
         root.innerHTML = html;
         lockView.hidden = true;
         contentView.hidden = false;
+        window.scrollTo(0, 0);
         pwInput.value = "";
       } catch (_) {
         err.textContent = "Incorrect password.";
