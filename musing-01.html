@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Note</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .lock-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lock-card {
+      width: min(360px, 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 26px 24px 22px;
+    }
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .lock-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lock-input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      outline: none;
+    }
+    .lock-input:focus {
+      border-color: var(--ink);
+    }
+    .lock-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--bg);
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 7px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .lock-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .lock-err {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      min-height: 16px;
+      margin: 2px 0 0;
+    }
+    .essay-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+    }
+    .essay-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 52px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .essay-date, .essay-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .essay-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 28px;
+    }
+    .essay-epigraph {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin: 0 0 36px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+    .essay-body {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.78;
+      color: var(--text);
+    }
+    .essay-body p {
+      margin: 0 0 20px;
+    }
+    .essay-verse p {
+      margin: 0 0 22px;
+    }
+    .essay-body .essay-closing {
+      color: var(--ink);
+      font-weight: 500;
+      margin-top: 28px;
+      margin-bottom: 0;
+    }
+    .essay-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .essay-footer button {
+      font: inherit;
+      color: var(--muted);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .essay-footer button:hover { color: var(--ink); }
+    @media (max-width: 560px) {
+      .essay-shell { padding: 40px 20px 56px; }
+      .essay-title { font-size: 27px; }
+      .essay-epigraph { font-size: 16px; }
+      .essay-body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockView" class="lock-wrap">
+    <div class="lock-card">
+      <h1 class="lock-title">Private note</h1>
+      <p class="lock-sub">Enter the password to read.</p>
+      <form id="unlockForm" class="lock-form">
+        <input id="pwInput" class="lock-input" type="password" placeholder="password" autocomplete="current-password" required autofocus>
+        <button id="unlockBtn" class="lock-btn" type="submit">Unlock</button>
+        <p id="errMsg" class="lock-err" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="contentView" class="essay-shell" hidden>
+    <main id="contentRoot"></main>
+    <footer class="essay-footer">
+      <button type="button" id="lockAgain">Lock</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
+        <span class="theme-label-light">Dark</span>
+        <span class="theme-label-dark">Light</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const PAYLOAD = {"salt": "6BK2zB/r++i1bS2LGJ7Y1w==", "iv": "OCI9+jeG/2R7idcv", "iter": 310000, "ct": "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"};
+
+    const b64ToBytes = (b64) => {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    };
+
+    const decrypt = async (password) => {
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(PAYLOAD.salt),
+          iterations: PAYLOAD.iter,
+          hash: "SHA-256"
+        },
+        keyMat,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(PAYLOAD.iv) },
+        key,
+        b64ToBytes(PAYLOAD.ct)
+      );
+      return new TextDecoder().decode(plain);
+    };
+
+    const form = document.getElementById("unlockForm");
+    const pwInput = document.getElementById("pwInput");
+    const btn = document.getElementById("unlockBtn");
+    const err = document.getElementById("errMsg");
+    const lockView = document.getElementById("lockView");
+    const contentView = document.getElementById("contentView");
+    const root = document.getElementById("contentRoot");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Unlocking…";
+      try {
+        const html = await decrypt(pwInput.value);
+        root.innerHTML = html;
+        lockView.hidden = true;
+        contentView.hidden = false;
+        pwInput.value = "";
+      } catch (_) {
+        err.textContent = "Incorrect password.";
+        pwInput.select();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unlock";
+      }
+    });
+
+    document.getElementById("lockAgain").addEventListener("click", () => {
+      root.innerHTML = "";
+      contentView.hidden = true;
+      lockView.hidden = false;
+      pwInput.focus();
+    });
+
+    const META = document.querySelector('meta[name="color-scheme"]');
+    const getSys = () => matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const cur = (() => { try { return localStorage.getItem("color-scheme"); } catch (_) { return null; } })() || getSys();
+      const next = cur === "dark" ? "light" : "dark";
+      try {
+        if (next === getSys()) { localStorage.removeItem("color-scheme"); META.content = "light dark"; }
+        else { localStorage.setItem("color-scheme", next); META.content = next; }
+      } catch (_) {
+        META.content = next;
+      }
+    });
+  </script>
+</body>
+</html>
