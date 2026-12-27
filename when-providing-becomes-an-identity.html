@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>When Providing Becomes an Identity — Gourav Chandra</title>
+  <meta name="description" content="On the men who are quietly preparing for a life they have not yet begun to live—and the difference between building a future and postponing it.">
+  <meta name="author" content="Gourav Chandra">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://grvchanr.github.io/when-providing-becomes-an-identity.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gourav Chandra">
+  <meta property="og:title" content="When Providing Becomes an Identity">
+  <meta property="og:description" content="On the men who are quietly preparing for a life they have not yet begun to live—and the difference between building a future and postponing it.">
+  <meta property="og:url" content="https://grvchanr.github.io/when-providing-becomes-an-identity.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@grvchanr">
+  <meta name="twitter:title" content="When Providing Becomes an Identity">
+  <meta name="twitter:description" content="On the men who are quietly preparing for a life they have not yet begun to live.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When Providing Becomes an Identity",
+    "description": "On the men who are quietly preparing for a life they have not yet begun to live—and the difference between building a future and postponing it.",
+    "datePublished": "2026-12-27",
+    "url": "https://grvchanr.github.io/when-providing-becomes-an-identity.html",
+    "author": {
+      "@type": "Person",
+      "name": "Gourav Chandra",
+      "url": "https://grvchanr.github.io/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    .essay-article {
+      max-width: 600px;
+      margin: 24px auto 0;
+    }
+
+    .essay-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .essay-meta a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .essay-meta a:hover {
+      color: var(--ink);
+    }
+
+    .essay-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 26px;
+    }
+
+    .essay-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 38px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+
+    .essay-note p {
+      margin: 0 0 12px;
+    }
+    .essay-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .essay-body {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.76;
+      color: var(--text);
+    }
+
+    .essay-body p {
+      margin: 0 0 20px;
+    }
+
+    .essay-body .essay-closing {
+      color: var(--ink);
+      font-weight: 500;
+      margin-top: 26px;
+      margin-bottom: 0;
+    }
+
+    .essay-back {
+      margin-top: 44px;
+      font-size: 13.5px;
+    }
+
+    .essay-back a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .essay-back a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 560px) {
+      .essay-title {
+        font-size: 27px;
+      }
+      .essay-note {
+        font-size: 15.5px;
+      }
+      .essay-body {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="identity">
+        <a href="index.html" class="site-title">Gourav Chandra</a>
+        <span class="site-subtitle">Biomedical Engineering, NIT Raipur</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="projects.html">Projects</a>
+        <a href="notes.html" aria-current="page">Notes</a>
+        <a href="now.html">Now</a>
+        <a href="about.html">About</a>
+        <button type="button" class="theme-toggle nav-theme-toggle" id="themeToggle" aria-label="Toggle color scheme" title="Toggle theme">
+          <svg class="theme-label-light" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-label-dark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="essay-article">
+        <div class="essay-meta">
+          <a href="notes.html">← Notes</a>
+          <time datetime="2026-12-27">Dec 2026</time>
+        </div>
+
+        <h1 class="essay-title">When Providing Becomes an Identity</h1>
+
+        <div class="essay-note">
+          <p>This was meant to be published on International Men's Day, November the nineteenth. But I'm posting it a little late, because better late than never, right?</p>
+          <p>This is for the men I grew up seeing around me, the men I have come to understand through my own observations, and the men society often misunderstands. The ones who are quietly building themselves up, carrying responsibilities they rarely speak about, and trying to become someone their future families can depend on. This is my attempt to put into words what I have come to understand about them.</p>
+        </div>
+
+        <div class="essay-body">
+          <p>There are men<br>
+          who are always preparing for a life<br>
+          they have not yet begun to live.</p>
+
+          <p>They are studying for the career,<br>
+          working towards the salary,<br>
+          saving for the house,<br>
+          planning for the years<br>
+          when someone else might depend on them.</p>
+
+          <p>They think about the lives they hope to build,<br>
+          the responsibilities that may come with them,<br>
+          the kind of husbands and fathers<br>
+          they hope they will become.</p>
+
+          <p>They calculate years<br>
+          before those years have arrived.</p>
+
+          <p>They worry about responsibilities<br>
+          that do not yet belong to them,<br>
+          and carry the weight of possibilities<br>
+          that may never come to pass.</p>
+
+          <p>They want to become dependable.</p>
+
+          <p>Perhaps that is where it begins.</p>
+
+          <p>For some, it begins in homes<br>
+          where money was never quite enough.<br>
+          For others, in watching their parents<br>
+          make sacrifices they could not understand<br>
+          until they grew older.</p>
+
+          <p>Some were taught early<br>
+          that being a man meant taking responsibility.<br>
+          Some became responsible<br>
+          long before they were ready.<br>
+          Some simply grew up believing<br>
+          that the people they loved<br>
+          should never have to worry about tomorrow.</p>
+
+          <p>And so they make themselves disciplined.<br>
+          They become practical.<br>
+          They learn to put aside what they want<br>
+          for what they think they will need later.</p>
+
+          <p>They begin measuring progress<br>
+          in degrees, salaries, savings,<br>
+          and everything that might one day<br>
+          make a home feel secure.</p>
+
+          <p>And somewhere along the way,<br>
+          they begin to believe<br>
+          that everything else can wait.</p>
+
+          <p>Friendships can wait.<br>
+          Love can wait.<br>
+          Rest can wait.<br>
+          Happiness can wait.</p>
+
+          <p>There will be time for all of it<br>
+          once life is settled.</p>
+
+          <p>But life rarely settles<br>
+          the way they imagined it would.</p>
+
+          <p>The years pass.<br>
+          The degree takes longer.<br>
+          The money is never quite enough.<br>
+          Their parents grow older.<br>
+          The responsibilities multiply.</p>
+
+          <p>And the men who once had<br>
+          so many dreams about living<br>
+          find themselves with very little time<br>
+          to actually do it.</p>
+
+          <p>Then society begins asking questions.</p>
+
+          <p>Why are they so distant?<br>
+          Why do they never open up?<br>
+          Why do they struggle to express themselves?<br>
+          Why do they seem uninterested in relationships?<br>
+          Why have they become so difficult to reach?</p>
+
+          <p>They are called emotionally unavailable.<br>
+          They are told they do not know<br>
+          how relationships work.<br>
+          They are questioned for being single,<br>
+          for being too occupied with work,<br>
+          for not knowing how to make room<br>
+          for anything beyond their ambitions.</p>
+
+          <p>And perhaps sometimes<br>
+          those observations are true.</p>
+
+          <p>But they rarely tell the whole story.</p>
+
+          <p>Because people see the distance<br>
+          without knowing what created it.</p>
+
+          <p>They see the silence<br>
+          without understanding what a man<br>
+          has learned to keep to himself.</p>
+
+          <p>They see someone who seems preoccupied<br>
+          with money and work,<br>
+          but may not see the fear<br>
+          of bringing another person<br>
+          into circumstances he has spent years<br>
+          trying to escape.</p>
+
+          <p>They see someone who keeps postponing love,<br>
+          but may not understand<br>
+          that he has come to associate love<br>
+          with a responsibility<br>
+          he must first become capable of carrying.</p>
+
+          <p>And this misunderstanding<br>
+          does not always come from society alone.</p>
+
+          <p>Sometimes, even men fail<br>
+          to understand one another.</p>
+
+          <p>A man who grew up with financial security<br>
+          may struggle to understand<br>
+          why another man worries so much<br>
+          about earning enough.</p>
+
+          <p>Someone who had a stable home<br>
+          may not understand<br>
+          why another sees building one<br>
+          as such a tremendous responsibility.</p>
+
+          <p>A man who had the freedom<br>
+          to figure things out as he grew older<br>
+          may not understand someone<br>
+          who was expected to have answers<br>
+          before he had even finished growing up.</p>
+
+          <p>Their circumstances were different.<br>
+          Their expectations were different.<br>
+          Their understanding of responsibility<br>
+          was shaped by different homes.</p>
+
+          <p>And yet they are often measured<br>
+          against the same expectations.</p>
+
+          <p>Perhaps that is why<br>
+          some of these men are so difficult to understand.</p>
+
+          <p>Not because they are necessarily<br>
+          more hardworking, more responsible,<br>
+          or more burdened than everyone else.</p>
+
+          <p>But because what looks like an ordinary decision<br>
+          to one man<br>
+          may feel like a tremendous risk<br>
+          to another.</p>
+
+          <p>They do not always know<br>
+          how to explain this themselves.</p>
+
+          <p>They have spent so long<br>
+          trying to become dependable<br>
+          that they have forgotten<br>
+          how to talk about what they need.</p>
+
+          <p>They have mistaken being responsible<br>
+          for being ready to carry everything alone.</p>
+
+          <p>They have made a virtue of postponement.</p>
+
+          <p>They tell themselves:</p>
+
+          <p>Not now.<br>
+          After the degree.<br>
+          After the job.<br>
+          After the promotion.<br>
+          After the house.<br>
+          After the family is secure.<br>
+          After there is enough money.<br>
+          After there is finally some certainty.</p>
+
+          <p>And when one milestone arrives,<br>
+          another takes its place.</p>
+
+          <p>The goalposts keep moving.</p>
+
+          <p>Eventually,<br>
+          they are no longer preparing for life.</p>
+
+          <p>They are postponing it.</p>
+
+          <p>There is something particularly difficult<br>
+          about being raised to believe<br>
+          that a man's worth is closely tied<br>
+          to what he can provide,<br>
+          and then growing up to discover<br>
+          that there is so much more<br>
+          to being a man than provision.</p>
+
+          <p>A man can provide financially<br>
+          and still be absent emotionally.</p>
+
+          <p>He can build a beautiful house<br>
+          and never make it feel like a home.</p>
+
+          <p>He can spend years securing a future<br>
+          and forget to be present<br>
+          with the people already in his life.</p>
+
+          <p>And perhaps the saddest part<br>
+          is that some men begin to measure<br>
+          their entire worth by what they lack.</p>
+
+          <p>The salary they do not earn.<br>
+          The house they do not own.<br>
+          The stability they cannot promise.<br>
+          The position they have not reached.</p>
+
+          <p>They start believing<br>
+          that until these things are in place,<br>
+          they have very little to offer.</p>
+
+          <p>Even love begins to feel<br>
+          like another responsibility<br>
+          they are not yet qualified for.</p>
+
+          <p>But a man is more than<br>
+          his ability to provide.</p>
+
+          <p>A family needs financial stability,<br>
+          but it also needs patience,<br>
+          honesty, tenderness, and presence.</p>
+
+          <p>A good husband is not made<br>
+          by a salary alone.<br>
+          A good father is not defined<br>
+          by the size of his house.</p>
+
+          <p>And a man does not become<br>
+          worthy of companionship<br>
+          only after he has resolved<br>
+          every uncertainty in his life.</p>
+
+          <p>This is not to suggest<br>
+          that responsibilities are imaginary,<br>
+          that financial security does not matter,<br>
+          or that love can solve every difficulty.</p>
+
+          <p>It cannot.</p>
+
+          <p>Nor should anyone be expected<br>
+          to carry another person's unresolved burdens<br>
+          at the expense of their own life.</p>
+
+          <p>But perhaps we need to make room<br>
+          for a more complete understanding<br>
+          of these men.</p>
+
+          <p>Not to excuse their silences,<br>
+          not to romanticise their struggles,<br>
+          and not to suggest that anyone<br>
+          must wait for them to figure life out.</p>
+
+          <p>But to recognise<br>
+          that sometimes what looks like indifference<br>
+          is fear that has been practised for too long.</p>
+
+          <p>Sometimes what looks like ambition<br>
+          is an attempt to make sure<br>
+          that the people they may one day love<br>
+          never have to experience<br>
+          the uncertainty they grew up with.</p>
+
+          <p>Sometimes what looks like emotional distance<br>
+          is a man who has forgotten<br>
+          how to let someone stand beside him<br>
+          without feeling that he is becoming<br>
+          another burden to carry.</p>
+
+          <p>And sometimes,<br>
+          beneath all that discipline and planning,<br>
+          there is simply a person<br>
+          who wants to know that he can be loved<br>
+          without first having to prove<br>
+          that he can provide everything.</p>
+
+          <p>Perhaps we should speak more<br>
+          about these men.</p>
+
+          <p>About the different homes<br>
+          that shaped them,<br>
+          the expectations they inherited,<br>
+          and the futures they feel responsible for building.</p>
+
+          <p>Because while they are busy preparing<br>
+          a future in which everyone will be cared for,<br>
+          they sometimes forget<br>
+          that they are people who need care, too.</p>
+
+          <p>To the men who are always preparing:</p>
+
+          <p>Build your careers.<br>
+          Take care of your families.<br>
+          Be responsible with your money.<br>
+          Pursue the things you believe<br>
+          you are called to do.</p>
+
+          <p>Learn to be dependable.<br>
+          Learn to provide.<br>
+          Learn to build something that lasts.</p>
+
+          <p>But do not make a prison<br>
+          out of the future you are trying to build.</p>
+
+          <p>Do not let the pursuit of stability<br>
+          rob you of every other part of being human.</p>
+
+          <p>Do not spend your entire life<br>
+          earning the right to live<br>
+          and arrive at that future<br>
+          having forgotten how.</p>
+
+          <p>You are allowed to be a work in progress.<br>
+          You are allowed to need people.<br>
+          You are allowed to build a future<br>
+          without abandoning the present.</p>
+
+          <p>Because a future family<br>
+          may be part of the life you dream of.</p>
+
+          <p class="essay-closing">But you are also part of the life<br>
+          you are trying so hard to build.</p>
+        </div>
+
+        <p class="essay-back"><a href="notes.html">← Back to Notes</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-copy-email>Email</button>
+        <a href="https://github.com/grvchanr" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://linkedin.com/in/grvchanr" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="https://x.com/grvchanr" target="_blank" rel="me noopener">X</a>
+      </div>
+
+      <div class="footer-meta">
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        <span id="visitCount" class="copy-status" aria-label="Total visits"></span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="cmdkDialog" class="cmdk-dialog" closedby="any" aria-label="Command palette">
+    <div class="cmdk-shell">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-icon" aria-hidden="true">›</span>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, and notes">
+        <form method="dialog" class="cmdk-close-form">
+          <button type="submit" class="cmdk-esc" aria-label="Close command palette">Esc</button>
+        </form>
+      </div>
+      <ul id="cmdkResults" class="cmdk-results" role="listbox" aria-label="Suggestions"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="readerDialog" class="reader-dialog" closedby="any" aria-labelledby="readerTitle">
+    <article class="reader-article">
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="readerCategory" class="writing-tag">note</span>
+          <span id="readerDate" class="reader-status"></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cmdk-esc" aria-label="Close note">Close</button>
+        </form>
+      </header>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+    </article>
+  </dialog>
+
+  <script src="script.js?v=8"></script>
+  <script data-goatcounter="https://grvchanr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
