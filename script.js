@@ -384,7 +384,7 @@
     { label: "Notes & Open Questions", group: "Page", run: () => (location.href = "notes.html") },
     { label: "Now", group: "Page", run: () => (location.href = "now.html") },
     { label: "About", group: "Page", run: () => (location.href = "about.html") },
-    { label: "When Providing Becomes an Identity", group: "Essay", run: () => (location.href = "when-providing-becomes-an-identity.html") },
+    { label: "when providing becomes an identity", group: "Essay", run: () => (location.href = "when-providing-becomes-an-identity.html") },
     { label: "ECG Signal Processing Pipeline", group: "Project", run: () => (location.href = "projects.html#ecg-pipeline") },
     { label: "TriageNet", group: "Project", run: () => (location.href = "projects.html#triagenet") },
     { label: "EEG / Brain-Wave Classification", group: "Project", run: () => (location.href = "projects.html#eeg-classification") },
