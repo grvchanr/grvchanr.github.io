@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -221,23 +221,22 @@
 
       <hr class="divider">
 
-      <!-- Minimal Interactive Game of Life -->
-      <section id="life" class="section lab-section" aria-label="Conway's Game of Life">
+      <!-- Minimal Interactive Flocking Dots -->
+      <section id="flock" class="section lab-section" aria-label="Flocking dots">
         <div class="section-head">
-          <h2>Game of Life</h2>
-          <span class="section-meta" id="golMeta">gen 0 &middot; 0 alive</span>
+          <h2>Flocking Dots</h2>
+          <span class="section-meta" id="boidsMeta">52 drifting</span>
         </div>
 
         <div class="lab-card">
-          <canvas id="golCanvas" class="life-canvas" width="620" height="152" aria-label="Conway's Game of Life — click and drag to draw cells"></canvas>
+          <canvas id="boidsCanvas" class="life-canvas" width="620" height="156" aria-label="Flocking dots — move cursor or drag to guide"></canvas>
 
           <div class="lab-controls life-controls">
             <div class="life-btns">
-              <button type="button" class="lab-btn" id="golToggle">Pause</button>
-              <button type="button" class="lab-btn" id="golSeed">Reseed</button>
-              <button type="button" class="lab-btn" id="golClear">Clear</button>
+              <button type="button" class="lab-btn" id="boidsScatter">Scatter</button>
+              <button type="button" class="lab-btn" id="boidsToggle">Pause</button>
             </div>
-            <span class="section-meta">tap or drag to draw</span>
+            <span class="section-meta">hover or drag to guide</span>
           </div>
         </div>
       </section>
@@ -297,6 +296,6 @@
     </article>
   </dialog>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

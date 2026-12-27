@@ -197,14 +197,12 @@
   });
 
   // ==========================================================================
-  // Game of Life — fine monochrome dot matrix with smooth easing
+  // Flocking Dots (Boids) — calm monochrome motion with gentle cursor steer
   // ==========================================================================
-  const golCanvas = document.getElementById("golCanvas");
-  const golCtx = golCanvas?.getContext("2d");
-  const golMeta = document.getElementById("golMeta");
-  const golToggle = document.getElementById("golToggle");
-  const golSeed = document.getElementById("golSeed");
-  const golClear = document.getElementById("golClear");
+  const boidsCanvas = document.getElementById("boidsCanvas");
+  const boidsCtx = boidsCanvas?.getContext("2d");
+  const boidsToggle = document.getElementById("boidsToggle");
+  const boidsScatter = document.getElementById("boidsScatter");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const isDarkActive = () => {
@@ -216,205 +214,147 @@
 
   const palette = () =>
     isDarkActive()
-      ? { ink: "#ededec", rest: "#3a3936" }
-      : { ink: "#1a1a19", rest: "#d8d5ce" };
+      ? { ink: "#ededec" }
+      : { ink: "#1a1a19" };
 
-  if (golCanvas && golCtx) {
-    const COLS = 68;
-    const ROWS = 17;
-    const TOTAL = COLS * ROWS;
-    const STEP_INTERVAL = 0.36; // calm, readable breathing pace (seconds per gen)
-
-    let grid = new Uint8Array(TOTAL);
-    let display = new Float32Array(TOTAL); // smooth interpolated [0, 1] per cell
-    let running = !reducedMotion;
-    let gen = 0;
-    let aliveCount = 0;
-    let accum = 0;
-    let drawing = false;
+  if (boidsCanvas && boidsCtx) {
+    const COUNT = 52;
+    const TWO_PI = Math.PI * 2;
     let canvasW = 620;
-    let canvasH = 152;
+    let canvasH = 156;
+    let running = !reducedMotion;
+    let pointer = null;
 
-    const resizeGol = () => {
+    const resizeBoids = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = golCanvas.getBoundingClientRect();
+      const rect = boidsCanvas.getBoundingClientRect();
       canvasW = Math.max(240, Math.round(rect.width));
-      canvasH = Math.round(rect.height || 152);
-      if (golCanvas.width !== canvasW * dpr || golCanvas.height !== canvasH * dpr) {
-        golCanvas.width = canvasW * dpr;
-        golCanvas.height = canvasH * dpr;
+      canvasH = Math.round(rect.height || 156);
+      if (boidsCanvas.width !== canvasW * dpr || boidsCanvas.height !== canvasH * dpr) {
+        boidsCanvas.width = canvasW * dpr;
+        boidsCanvas.height = canvasH * dpr;
       }
-      golCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      boidsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const updateMeta = () => {
-      if (golMeta) golMeta.textContent = `gen ${gen} · ${aliveCount} alive`;
+    resizeBoids();
+
+    const boids = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * canvasW,
+      y: Math.random() * canvasH,
+      vx: (Math.random() - 0.5) * 68,
+      vy: (Math.random() - 0.5) * 40
+    }));
+
+    const updatePointer = (e) => {
+      const rect = boidsCanvas.getBoundingClientRect();
+      pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     };
 
-    const countAlive = () => {
-      let n = 0;
-      for (let i = 0; i < TOTAL; i++) n += grid[i];
-      aliveCount = n;
-    };
+    boidsCanvas.addEventListener("pointermove", updatePointer);
+    boidsCanvas.addEventListener("pointerdown", updatePointer);
+    boidsCanvas.addEventListener("pointerleave", () => { pointer = null; });
+    boidsCanvas.addEventListener("pointerup", () => { pointer = null; });
 
-    const seed = (density = 0.21) => {
-      gen = 0;
-      accum = 0;
-      for (let i = 0; i < TOTAL; i++) {
-        grid[i] = Math.random() < density ? 1 : 0;
-      }
-      countAlive();
-      updateMeta();
-    };
-
-    const step = () => {
-      const next = new Uint8Array(TOTAL);
-      let alive = 0;
-      for (let y = 0; y < ROWS; y++) {
-        const yUp = (y - 1 + ROWS) % ROWS;
-        const yDn = (y + 1) % ROWS;
-        for (let x = 0; x < COLS; x++) {
-          const xL = (x - 1 + COLS) % COLS;
-          const xR = (x + 1) % COLS;
-          const n =
-            grid[yUp * COLS + xL] +
-            grid[yUp * COLS + x] +
-            grid[yUp * COLS + xR] +
-            grid[y * COLS + xL] +
-            grid[y * COLS + xR] +
-            grid[yDn * COLS + xL] +
-            grid[yDn * COLS + x] +
-            grid[yDn * COLS + xR];
-          const idx = y * COLS + x;
-          const live = grid[idx] ? (n === 2 || n === 3 ? 1 : 0) : n === 3 ? 1 : 0;
-          next[idx] = live;
-          alive += live;
-        }
-      }
-      grid = next;
-      gen += 1;
-      aliveCount = alive;
-      updateMeta();
-    };
-
-    const draw = () => {
-      const c = palette();
-      golCtx.clearRect(0, 0, canvasW, canvasH);
-
-      const cw = canvasW / COLS;
-      const ch = canvasH / ROWS;
-      const cell = Math.min(cw, ch);
-      const rRest = Math.max(0.75, cell * 0.11);
-      const rLive = Math.max(1.8, cell * 0.27);
-      const twoPi = Math.PI * 2;
-
-      // Resting grid pinpricks (single fill pass for crispness & speed)
-      golCtx.fillStyle = c.rest;
-      golCtx.globalAlpha = 0.65;
-      golCtx.beginPath();
-      for (let y = 0; y < ROWS; y++) {
-        const cy = y * ch + ch * 0.5;
-        for (let x = 0; x < COLS; x++) {
-          const cx = x * cw + cw * 0.5;
-          golCtx.moveTo(cx + rRest, cy);
-          golCtx.arc(cx, cy, rRest, 0, twoPi);
-        }
-      }
-      golCtx.fill();
-
-      // Living & smoothly fading dots
-      golCtx.fillStyle = c.ink;
-      for (let y = 0; y < ROWS; y++) {
-        const cy = y * ch + ch * 0.5;
-        for (let x = 0; x < COLS; x++) {
-          const v = display[y * COLS + x];
-          if (v < 0.015) continue;
-          const eased = v * v * (3 - 2 * v); // smoothstep curve
-          const r = rRest + (rLive - rRest) * eased;
-          const cx = x * cw + cw * 0.5;
-          golCtx.globalAlpha = eased * 0.92;
-          golCtx.beginPath();
-          golCtx.arc(cx, cy, r, 0, twoPi);
-          golCtx.fill();
-        }
-      }
-      golCtx.globalAlpha = 1;
-    };
-
-    const paintCell = (e) => {
-      const rect = golCanvas.getBoundingClientRect();
-      const x = Math.max(0, Math.min(COLS - 1, Math.floor(((e.clientX - rect.left) / rect.width) * COLS)));
-      const y = Math.max(0, Math.min(ROWS - 1, Math.floor(((e.clientY - rect.top) / rect.height) * ROWS)));
-      const idx = y * COLS + x;
-      if (!grid[idx]) {
-        grid[idx] = 1;
-        aliveCount += 1;
-        updateMeta();
-      }
-      // Subtle 3x3 cross chance makes dragging feel organic
-      if (Math.random() < 0.35) {
-        const nx = (x + (Math.random() < 0.5 ? 1 : -1) + COLS) % COLS;
-        const nIdx = y * COLS + nx;
-        if (!grid[nIdx]) {
-          grid[nIdx] = 1;
-          aliveCount += 1;
-          updateMeta();
-        }
-      }
-    };
-
-    golCanvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      golCanvas.setPointerCapture(e.pointerId);
-      paintCell(e);
-    });
-    golCanvas.addEventListener("pointermove", (e) => {
-      if (drawing) paintCell(e);
-    });
-    golCanvas.addEventListener("pointerup", () => {
-      drawing = false;
+    boidsScatter?.addEventListener("click", () => {
+      boids.forEach((b) => {
+        b.vx = (Math.random() - 0.5) * 185;
+        b.vy = (Math.random() - 0.5) * 135;
+      });
     });
 
-    golToggle?.addEventListener("click", () => {
+    boidsToggle?.addEventListener("click", () => {
       running = !running;
-      golToggle.textContent = running ? "Pause" : "Resume";
+      boidsToggle.textContent = running ? "Pause" : "Resume";
     });
-    golSeed?.addEventListener("click", () => seed(0.21));
-    golClear?.addEventListener("click", () => {
-      grid.fill(0);
-      gen = 0;
-      aliveCount = 0;
-      updateMeta();
-    });
+
+    const stepBoids = (dt) => {
+      for (let i = 0; i < COUNT; i++) {
+        const b = boids[i];
+        let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, neighbors = 0;
+
+        for (let j = 0; j < COUNT; j++) {
+          if (i === j) continue;
+          const o = boids[j];
+          const dx = o.x - b.x;
+          const dy = o.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 2400 && d2 > 0.01) {
+            neighbors++;
+            ax += o.vx;
+            ay += o.vy;
+            cx += o.x;
+            cy += o.y;
+            if (d2 < 380) {
+              sx -= dx / d2;
+              sy -= dy / d2;
+            }
+          }
+        }
+
+        if (neighbors > 0) {
+          b.vx += ((ax / neighbors - b.vx) * 1.35 + (cx / neighbors - b.x) * 0.45 + sx * 95) * dt;
+          b.vy += ((ay / neighbors - b.vy) * 1.35 + (cy / neighbors - b.y) * 0.45 + sy * 95) * dt;
+        }
+
+        if (pointer) {
+          const dx = b.x - pointer.x;
+          const dy = b.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 72 && d > 1) {
+            b.vx += (dx / d) * 155 * dt;
+            b.vy += (dy / d) * 155 * dt;
+          }
+        }
+
+        const speed = Math.hypot(b.vx, b.vy) || 1;
+        const minS = 28;
+        const maxS = 70;
+        if (speed > maxS) { b.vx = (b.vx / speed) * maxS; b.vy = (b.vy / speed) * maxS; }
+        if (speed < minS) { b.vx = (b.vx / speed) * minS; b.vy = (b.vy / speed) * minS; }
+
+        b.x = (b.x + b.vx * dt + canvasW) % canvasW;
+        b.y = (b.y + b.vy * dt + canvasH) % canvasH;
+      }
+    };
+
+    const drawBoids = () => {
+      const c = palette();
+      boidsCtx.clearRect(0, 0, canvasW, canvasH);
+      boidsCtx.fillStyle = c.ink;
+      boidsCtx.strokeStyle = c.ink;
+      boidsCtx.lineWidth = 1;
+      boidsCtx.lineCap = "round";
+
+      for (let i = 0; i < COUNT; i++) {
+        const b = boids[i];
+        const ang = Math.atan2(b.vy, b.vx);
+
+        boidsCtx.globalAlpha = 0.24;
+        boidsCtx.beginPath();
+        boidsCtx.moveTo(b.x, b.y);
+        boidsCtx.lineTo(b.x - Math.cos(ang) * 7, b.y - Math.sin(ang) * 7);
+        boidsCtx.stroke();
+
+        boidsCtx.globalAlpha = 0.78;
+        boidsCtx.beginPath();
+        boidsCtx.arc(b.x, b.y, 1.8, 0, TWO_PI);
+        boidsCtx.fill();
+      }
+      boidsCtx.globalAlpha = 1;
+    };
 
     let last = performance.now();
     const tick = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-
-      if (running) {
-        accum += dt;
-        if (accum >= STEP_INTERVAL) {
-          accum -= STEP_INTERVAL;
-          step();
-        }
-      }
-
-      // Smooth per-cell bloom & fade toward binary state
-      const easeRate = Math.min(1, dt * 8.5);
-      for (let i = 0; i < TOTAL; i++) {
-        display[i] += (grid[i] - display[i]) * easeRate;
-      }
-
-      draw();
+      if (running) stepBoids(dt);
+      drawBoids();
       requestAnimationFrame(tick);
     };
 
-    resizeGol();
-    seed(0.21);
-    for (let i = 0; i < TOTAL; i++) display[i] = grid[i];
-    if (!running && golToggle) golToggle.textContent = "Resume";
-    window.addEventListener("resize", () => { resizeGol(); draw(); });
+    if (!running && boidsToggle) boidsToggle.textContent = "Resume";
+    window.addEventListener("resize", () => { resizeBoids(); drawBoids(); });
     requestAnimationFrame(tick);
   }
 
@@ -438,7 +378,7 @@
       group: "Note",
       run: () => openPost(slug)
     })),
-    { label: "Game of Life", group: "Interactive", run: () => (location.href = "index.html#life") },
+    { label: "Flocking Dots", group: "Interactive", run: () => (location.href = "index.html#flock") },
     { label: "Copy email (grvchanr@gmail.com)", group: "Action", run: copyEmail },
     { label: "Open LinkedIn", group: "Link", run: () => window.open("https://linkedin.com/in/grvchanr", "_blank", "noopener") },
     { label: "Open X (@grvchanr)", group: "Link", run: () => window.open("https://x.com/grvchanr", "_blank", "noopener") },
