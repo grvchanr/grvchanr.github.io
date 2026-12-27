@@ -141,6 +141,20 @@
     el.addEventListener("click", copyEmail);
   });
 
+  // --- Footer total visit counter (GoatCounter public JSON) ---
+  const visitCountEl = document.getElementById("visitCount");
+  if (visitCountEl) {
+    fetch("https://grvchanr.goatcounter.com/counter/TOTAL.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.count) {
+          const n = String(data.count).trim();
+          visitCountEl.textContent = `${n} ${n === "1" ? "visit" : "visits"}`;
+        }
+      })
+      .catch(() => {});
+  }
+
   // --- Notes topic filter pills ---
   const filterPills = document.querySelectorAll(".filter-pill");
   const writingItems = document.querySelectorAll(".writing-item");
