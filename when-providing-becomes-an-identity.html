@@ -100,6 +100,48 @@
       margin-bottom: 0;
     }
 
+    .essay-art {
+      display: block;
+      margin: 28px auto 38px;
+      text-align: center;
+    }
+
+    .essay-art--hero img {
+      width: min(360px, 86%);
+      height: auto;
+      display: inline-block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.04);
+      opacity: 0.92;
+    }
+
+    .essay-art--tail {
+      margin: 44px auto 8px;
+    }
+
+    .essay-art--tail img {
+      width: min(210px, 60%);
+      height: auto;
+      display: inline-block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.06);
+      opacity: 0.9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .essay-art img {
+        filter: invert(0.935) hue-rotate(180deg) contrast(1.08);
+        mix-blend-mode: lighten;
+        opacity: 0.88;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .essay-art img {
+      filter: invert(0.935) hue-rotate(180deg) contrast(1.08);
+      mix-blend-mode: lighten;
+      opacity: 0.88;
+    }
+
     .essay-body {
       font-family: var(--font-serif);
       font-size: 18px;
@@ -179,6 +221,10 @@
           <p>i wish i could've posted this on international men's day, november the nineteenth. posting it a little late, because better late than never, right?</p>
           <p>This is for the men I grew up seeing around me, the men I have come to understand through my own observations, and the men society often misunderstands. The ones who are quietly building themselves up, carrying responsibilities they rarely speak about, and trying to become someone their future families can depend on. This is my attempt to put into words what I have come to understand about them.</p>
         </div>
+
+        <figure class="essay-art essay-art--hero">
+          <img src="images/essay-house.jpg?v=2" alt="Minimal ink sketch of a modest house fading into unfinished blueprint lines" loading="eager">
+        </figure>
 
         <div class="essay-body">
           <p>There are men<br>
@@ -517,6 +563,10 @@
           <p class="essay-closing">But you are also part of the life<br>
           you are trying so hard to build.</p>
         </div>
+
+        <figure class="essay-art essay-art--tail">
+          <img src="images/essay-pause.jpg" alt="Minimal ink sketch of a person pausing quietly on a bench beneath a tree branch" loading="lazy">
+        </figure>
 
         <p class="essay-back"><a href="notes.html">← Back to Notes</a></p>
       </article>
