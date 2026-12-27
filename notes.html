@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,8 +38,9 @@
         <a href="notes.html" aria-current="page">Notes</a>
         <a href="now.html">Now</a>
         <a href="about.html">About</a>
-        <button type="button" class="cmdk-trigger" id="openCmdk" aria-label="Open command palette">
-          <kbd aria-hidden="true">⌘K</kbd>
+        <button type="button" class="theme-toggle nav-theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
+          <span class="theme-label-light">Dark</span>
+          <span class="theme-label-dark">Light</span>
         </button>
       </nav>
     </header>
@@ -132,10 +133,6 @@
       <div class="footer-meta">
         <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
         <span id="visitCount" class="copy-status" aria-label="Total visits"></span>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color scheme">
-          <span class="theme-label-light">Dark</span>
-          <span class="theme-label-dark">Light</span>
-        </button>
       </div>
     </footer>
   </div>
@@ -174,7 +171,7 @@
     </article>
   </dialog>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
   <script data-goatcounter="https://grvchanr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

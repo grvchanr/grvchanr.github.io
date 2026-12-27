@@ -228,6 +228,24 @@ kbd {
   background: var(--hover);
 }
 
+.site-nav .nav-theme-toggle {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-nav .nav-theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+  background: var(--hover);
+}
+
 /* --- ECG Header Motif ----------------------------------------------------- */
 .ecg-wrap {
   margin: 8px 0 26px;
